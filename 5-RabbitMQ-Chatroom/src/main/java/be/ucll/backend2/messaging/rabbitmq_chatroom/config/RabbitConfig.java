@@ -2,7 +2,7 @@ package be.ucll.backend2.messaging.rabbitmq_chatroom.config;
 
 import org.springframework.amqp.core.Exchange;
 import org.springframework.amqp.core.FanoutExchange;
-import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
+import org.springframework.amqp.support.converter.JacksonJsonMessageConverter;
 import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,11 +19,11 @@ public class RabbitConfig {
         return new FanoutExchange(MESSAGE_EXCHANGE_NAME);
     }
 
-    // Register Jackson2JsonMessageConverter bean so that our messages are converted
+    // Register JacksonJsonMessageConverter bean so that our messages are converted
     // to/from JSON using Jackson
     @Bean
     public MessageConverter messageConverter() {
-        return new Jackson2JsonMessageConverter();
+        return new JacksonJsonMessageConverter();
     }
 
 }

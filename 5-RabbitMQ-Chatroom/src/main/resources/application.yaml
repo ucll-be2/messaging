@@ -21,4 +21,3 @@ spring:
         format_sql: true
         auto_quote_keyword: true
     show-sql: true
-
