@@ -15,14 +15,11 @@ public class Sender {
     private static final Logger log = LoggerFactory.getLogger(Sender.class);
 
     private final RabbitTemplate rabbitTemplate;
-    private final Queue queue;
 
     private long i = 0;
 
-    public Sender(RabbitTemplate rabbitTemplate,
-                  Queue queue) {
+    public Sender(RabbitTemplate rabbitTemplate) {
         this.rabbitTemplate = rabbitTemplate;
-        this.queue = queue;
     }
 
     @Scheduled(fixedDelay = 1000, initialDelay = 500)
@@ -30,7 +27,7 @@ public class Sender {
         final var message = new Message("Message " + i);
         log.info("Sending message: {}", message);
         rabbitTemplate.convertAndSend(
-                queue.getName(),
+                RabbitConfig.MESSAGE_QUEUE_NAME,
                 message
         );
         i++;
