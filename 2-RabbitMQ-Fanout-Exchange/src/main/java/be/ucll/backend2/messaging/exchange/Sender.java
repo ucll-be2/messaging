@@ -15,14 +15,11 @@ public class Sender {
     private static final Logger log = LoggerFactory.getLogger(Sender.class);
 
     private final RabbitTemplate rabbitTemplate;
-    private final Exchange exchange;
 
     private long i = 0;
 
-    public Sender(RabbitTemplate rabbitTemplate,
-                  Exchange exchange) {
+    public Sender(RabbitTemplate rabbitTemplate) {
         this.rabbitTemplate = rabbitTemplate;
-        this.exchange = exchange;
     }
 
     @Scheduled(fixedRate = 1000, initialDelay = 500)
@@ -32,7 +29,7 @@ public class Sender {
         // Use the three-argument variant of convertAndSend to send
         // the message to an exchange instead of directly to a queue.
         rabbitTemplate.convertAndSend(
-                exchange.getName(),
+                RabbitConfig.MESSAGE_EXCHANGE_NAME,
                 "",
                 message
         );
