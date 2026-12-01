@@ -12,6 +12,7 @@ import java.time.Duration;
 @RestController
 @RequestMapping("/api/v1/messages")
 public class MessageController {
+
     @GetMapping(params = {"stream"}, produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<ServerSentEvent<Message>> streamMessages() {
         return Flux.interval(Duration.ofSeconds(1L))
@@ -23,4 +24,5 @@ public class MessageController {
                             .build();
                 });
     }
+
 }
