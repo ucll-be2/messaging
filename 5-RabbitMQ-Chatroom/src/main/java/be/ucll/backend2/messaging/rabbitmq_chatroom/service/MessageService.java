@@ -19,7 +19,7 @@ import java.util.List;
 public class MessageService {
 
     // Create a "sink" for in-process publish/subscribe communication
-    private final Sinks.Many<Message> sink = Sinks.many().multicast().onBackpressureBuffer();
+    private final Sinks.Many<Message> sink = Sinks.many().multicast().directBestEffort();
 
     private final MessageRepository messageRepository;
     private final RabbitTemplate rabbitTemplate;
